@@ -99,9 +99,11 @@ cd frontend/intercity-cargo-delivery && npm test
 
 * **API** — `render.yaml` в корне описывает бесплатный веб-сервис Render. Нужны переменные
   `MONGO_URI` (например, бесплатный кластер MongoDB Atlas) и `CLIENT_URL` — адрес фронтенда.
-* **Фронтенд** — Vercel, корневая папка `frontend/intercity-cargo-delivery`. В настройках проекта
-  задайте `VITE_API_URL` = адрес API. `vercel.json` отдаёт `index.html` для всех путей,
-  поэтому прямые ссылки и обновление страницы работают.
+* **Фронтенд** — Vercel, корневая папка `frontend/intercity-cargo-delivery`. Сначала откройте
+  `/api/test` на развёрнутом API и проверьте ответ HTTP 200. Затем задайте в настройках Vercel
+  переменную `VITE_API_URL` с публичным HTTPS-адресом API без пути и пересоберите фронтенд.
+  В `CLIENT_URL` на сервере укажите адрес фронтенда. Сборка на Vercel требует корректный
+  `VITE_API_URL`. `vercel.json` отдаёт `index.html` для прямых ссылок на страницы.
 
 ---
 
